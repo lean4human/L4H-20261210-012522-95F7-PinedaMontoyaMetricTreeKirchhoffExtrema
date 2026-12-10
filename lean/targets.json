@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-012522-95F7-PinedaMontoyaMetricTreeKirchhoffExtrema",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\Gamma$ be a compact metric tree with a positive-length diametral path containing every vertex of degree at least three. Thus an isometry $\\gamma:[0,D]\\to\\Gamma$ satisfies\n\n$$\nD=\\operatorname{diam}(\\Gamma)>0,\\qquad\n\\{v:\\deg_\\Gamma(v)\\ge 3\\}\\subseteq\\gamma([0,D]).\n$$\n\nLet $\\Sigma_K^+(\\Gamma)$ be the set of positive Kirchhoff eigenvalues with a nonzero real eigenfunction. The existence clause in the Lean target spells out that this set has a least element\n\n$$\n\\lambda_1=\\min \\Sigma_K^+(\\Gamma).\n$$\n\nDoes every nonzero real Kirchhoff eigenfunction $u$ for $\\lambda_1$ satisfy the following for every $p,q\\in\\Gamma$?\n\n$$\n\\bigl(\\forall r\\in\\Gamma,\\ u(q)\\le u(r)\\le u(p)\\bigr)\n\\quad\\Longrightarrow\\quad d_\\Gamma(p,q)=\\operatorname{diam}(\\Gamma).\n$$",
+          "title": "Diametral Kirchhoff eigenfunction extrema on compact metric trees (Pineda Montoya et al., Question 9.2)",
+          "value": "The question connects the geometry of a diameter containing all branch vertices with the lowest positive Kirchhoff mode. It asks for control of the locations of both extrema throughout the metric tree, including ties and eigenspaces of dimension greater than one."
+        },
+        "zh": {
+          "statement": "设 $\\Gamma$ 是一棵紧度量树，且有一条长度为正的直径路径包含所有度数至少为三的顶点。即存在等距映射 $\\gamma:[0,D]\\to\\Gamma$ 满足下式。\n\n$$\nD=\\operatorname{diam}(\\Gamma)>0,\\qquad\n\\{v:\\deg_\\Gamma(v)\\ge 3\\}\\subseteq\\gamma([0,D]).\n$$\n\n记 $\\Sigma_K^+(\\Gamma)$ 为具有非零实特征函数的正 Kirchhoff 特征值集合。Lean 目标明确断言该集合存在最小元。\n\n$$\n\\lambda_1=\\min \\Sigma_K^+(\\Gamma).\n$$\n\n对于 $\\lambda_1$ 所对应的每个非零实 Kirchhoff 特征函数 $u$，是否对任意 $p,q\\in\\Gamma$ 都有下列结论？\n\n$$\n\\bigl(\\forall r\\in\\Gamma,\\ u(q)\\le u(r)\\le u(p)\\bigr)\n\\quad\\Longrightarrow\\quad d_\\Gamma(p,q)=\\operatorname{diam}(\\Gamma).\n$$",
+          "title": "紧度量树的 Kirchhoff 特征函数极值是否实现直径（Pineda Montoya 等，问题 9.2）",
+          "value": "该问题把一条容纳全部分支顶点的直径与最小正 Kirchhoff 特征模联系起来，考察能否在整棵度量树上控制两端极值的位置，包括并列极值和特征空间维数大于一的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Santiago Pineda Montoya",
+          "Edisson Gallego González",
+          "Jaiberth Porras Barrera",
+          "Johan Heriberto Rúa Muñoz"
+        ],
+        "locator": "arXiv:2612.02764v1, §9, p. 17, Question 9.2, “Metric trees.” See §1.1, p. 2, for the interval-edge setting.",
+        "path": "README.md",
+        "prior_credit": "Pineda Montoya, Gallego González, Porras Barrera and Rúa Muñoz posed Question 9.2. Kennedy and Rohleder proved the star case in Proposition 4.12. The pinned TrureTuring result gives least-positive-eigenvalue existence and all opposite extrema for the finite real L² Kirchhoff model. The dossier records a missing source-binding certificate.",
+        "revision": "87bebb591cfadb30b7b61039cce062eb11d0fb71",
+        "sha256": "36031a5920814d7470f7cacf20d997559036b1abdbf96da2e9a8d09226fa2f66"
+      },
+      "state": "preparing",
+      "target_digest": "bf6dba9901a028a68f92a72f6965cb39994af7f1d2af622c44a36a21bc9aebd9"
+    }
+  }
 }
