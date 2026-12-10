@@ -24,6 +24,30 @@
           "value": "该问题把一条容纳全部分支顶点的直径与最小正 Kirchhoff 特征模联系起来，考察能否在整棵度量树上控制两端极值的位置，包括并列极值和特征空间维数大于一的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "An interval is included, the one-point tree is excluded by positive diameter, and the point quantifiers include endpoints, edge interiors and tied opposite extrema.",
+        "correspondence": {
+          "conclusion": "The positive spectrum has a least element. For every corresponding nonzero real eigenfunction, every global maximum and global minimum pair has distance equal to the diameter.",
+          "correspondence": "A distance bound and an isometric interval identify the diameter. The two universal value inequalities select exactly the opposite global extrema in the displayed implication.",
+          "definitions": "The frozen finite metric-graph model glues positive closed real intervals at graph vertices and uses the intrinsic metric. Its real eigenfunctions satisfy the negative second-derivative equation, continuity and the Kirchhoff derivative sums.",
+          "hypotheses": "One positive-length diametral interval must contain all vertices of degree at least three. Its endpoints realize D and all pairwise distances on the realization are bounded by D.",
+          "reviewer": "site-review-mg10SZwK4iLb7v8dsCCtYIaCKhd1_OoUi0O0uZ2_kVw",
+          "scope": "The review covers the nontrivial finite interval-edge interpretation expressed in both assumptions fields and the frozen manuscript. The printed question gives no explicit edge-count bound.",
+          "source_statement": "Question 9.2 of arXiv:2612.02764v1, Section 9, printed page 17, asks about global extrema of every eigenfunction of the first nonzero Kirchhoff eigenvalue on a compact metric tree with the stated diametral path."
+        },
+        "dependencies": "Mathlib provides the metric, derivatives, real order and set notions. The geometry and eigenfunction predicate are defined in the frozen target. The pinned upstream declarations are credited as evidence about the related L² model.",
+        "domains": "Finite simple trees with positive real edge lengths, their entire metric realizations, real eigenvalues, and real pointwise continuous eigenfunctions.",
+        "evidence": {
+          "audit_sha256": "b8ab8c57a353fc76b46eb8b9c42a1d861cc1c79003e7ebd57086161f7ec6cb47",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c93ae514ba1da0101783b74335b2fbeaa48d69150eed905ba911881c04b8f806"
+        },
+        "nonvacuity": "A positive-length one-edge interval satisfies the geometric premise. Least-element existence is explicit, and a continuous function on the compact nonempty realization attains both extrema.",
+        "preparer": "site-publication-87bebb591cfadb30b7b61039cce062eb11d0fb71",
+        "reviewer": "site-review-mg10SZwK4iLb7v8dsCCtYIaCKhd1_OoUi0O0uZ2_kVw",
+        "source_sha256": "36031a5920814d7470f7cacf20d997559036b1abdbf96da2e9a8d09226fa2f66",
+        "target_digest": "bf6dba9901a028a68f92a72f6965cb39994af7f1d2af622c44a36a21bc9aebd9"
+      },
       "source": {
         "authors": [
           "Santiago Pineda Montoya",
@@ -37,7 +61,7 @@
         "revision": "87bebb591cfadb30b7b61039cce062eb11d0fb71",
         "sha256": "36031a5920814d7470f7cacf20d997559036b1abdbf96da2e9a8d09226fa2f66"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bf6dba9901a028a68f92a72f6965cb39994af7f1d2af622c44a36a21bc9aebd9"
     }
   }
