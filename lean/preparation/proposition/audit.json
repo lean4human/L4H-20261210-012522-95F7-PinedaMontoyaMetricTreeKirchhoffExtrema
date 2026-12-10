@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Interior points are included in the cover. Subdivision vertices are allowed. A one-point tree fails the positive diameter premise.",
+      "clause": "finite-realization",
+      "conclusion": "The entire intrinsic realization is the space on which the spectral and distance requirements are stated.",
+      "definitions": "Each oriented edge charts one closed real interval isometrically. Endpoints match vertices, and the cover and disjointness conditions give the gluing. The triangle inequality and the attained shortest chain identify the metric.",
+      "dependencies": "Finite unions of compact chart images and the finite vertex image give compactness. Isometric charts and the triangle inequality bound every chain below by the endpoint distance.",
+      "hypotheses": "The graph is a finite tree, every edge has positive length, and the later positive diameter condition supplies the required nontriviality.",
+      "nonvacuity": "A positive-length interval with its two endpoints is a realization of a one-edge tree and meets the path hypothesis.",
+      "quantifiers": "The target ranges over every natural vertex count, every simple graph on Fin n with IsTree, and every realization in a metric space.",
+      "scope_and_credit": "This clause records the finite interval-edge reading of Question 9.2. The printed wording uses compact metric tree without an explicit edge-count bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Edge interiors have local degree two. Paths with no branch vertex satisfy the branch containment, and multiple diametral paths are allowed.",
+      "clause": "diametral-spine",
+      "conclusion": "This clause sets the geometric premise for both least-positive-eigenvalue existence and the extremal-pair assertion.",
+      "definitions": "An isometry on Icc 0 D has endpoints at distance D. The distance bound therefore makes D the actual metric diameter.",
+      "dependencies": "Neighbor-set cardinality gives vertex degree in a finite simple graph. The chart gluing identifies branching vertices with the metric branch points.",
+      "hypotheses": "The path length is positive, and each graph vertex whose neighbor set has at least three members has image in the range of the same path.",
+      "nonvacuity": "The two endpoints of the isometric interval give a distance D greater than zero, so the metric space has distinct points.",
+      "quantifiers": "A single existential pair D and γ serves every vertex of degree at least three. The distance bound separately quantifies all points p and q.",
+      "scope_and_credit": "The positive-length diametral path containing all branch vertices comes from Question 9.2. The metric bound is its expression in the Lean realization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Within-interval derivatives give the one-sided endpoint values. The zero extension used for edgeValues contributes no derivative across an endpoint.",
+      "clause": "continuous-edge-eigenfunction",
+      "conclusion": "The edge equation has the sign of the negative second-derivative operator used by the Kirchhoff Laplacian.",
+      "definitions": "A continuous function restricts to each chart. Its slope is the first within-interval derivative, and the derivative of the slope is the negative eigenvalue times the function.",
+      "dependencies": "The edge equation uses the supplied closed chart and HasDerivWithinAt. The joined vertex conditions complete the eigenfunction definition.",
+      "hypotheses": "The definition demands a nonzero real function and continuity, with a slope witness satisfying both within-interval derivative requirements.",
+      "nonvacuity": "Positive edge lengths give intervals with nonempty interior and well-defined one-sided derivative conditions at each endpoint.",
+      "quantifiers": "A real function is tested on the entire realization. The first and second derivative requirements apply on every edge at every coordinate of the closed interval.",
+      "scope_and_credit": "The paper discusses continuity and interval edge modes in Section 9. The frozen manuscript spells out the real classical derivative convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A leaf has a single incident term, so its outward derivative is zero. Reversing an edge coordinate preserves each physical outward derivative.",
+      "clause": "kirchhoff-vertex-condition",
+      "conclusion": "The sum of outward derivatives is zero, which gives the Kirchhoff vertex condition for the same function and slope data.",
+      "definitions": "The outward slope is the coordinate derivative at the start or the negative coordinate derivative at the finish. Nonincident edges contribute zero.",
+      "dependencies": "Finite oriented edges and the corresponding chart endpoint labels index the sum. The derivative signs follow the orientation leaving each vertex.",
+      "hypotheses": "The slopes here are the witnesses from the edge equation. The chart endpoints specify incidence through their vertex labels.",
+      "nonvacuity": "A one-edge interval is admissible, and the sum imposes a separate zero-derivative condition at each of its two leaves.",
+      "quantifiers": "The condition is required at every vertex, and the finite sum ranges over one chosen orientation of each edge.",
+      "scope_and_credit": "Kirchhoff vertex conditions appear in the paper and its cited metric-graph context. The frozen assumption states the condition at every vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict positive comparison excludes the constant zero mode. The nonzero-function condition excludes the identically zero function at any scalar.",
+      "clause": "positive-spectrum",
+      "conclusion": "The spectrum supplies the exact set from which the target seeks a least eigenvalue.",
+      "definitions": "The positive spectrum consists of scalars greater than zero for which the frozen IsEigenfunction predicate has a witness.",
+      "dependencies": "In this finite Kirchhoff setting, integration by parts gives a nonnegative eigenvalue because the vertex terms cancel and the nonzero function has positive squared integral.",
+      "hypotheses": "A witness satisfies continuity, the edge equation and vertex conditions. Both positivity and the existence of a witness are required.",
+      "nonvacuity": "Membership at any proposed least element entails an actual nonzero eigenfunction. The target separately asserts that the least element exists.",
+      "quantifiers": "Membership is tested for each real scalar and requires some nonzero real eigenfunction on that same realization.",
+      "scope_and_credit": "The source asks about the first nonzero Kirchhoff eigenvalue. The frozen real classical convention expresses it through this positive spectrum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict positivity requirement excludes zero. Existence carries a witness even in an eigenspace of dimension greater than one.",
+      "clause": "least-positive-eigenvalue",
+      "conclusion": "The first conjunct requires a least positive eigenvalue and supplies the eigenvalue referred to by the second conjunct.",
+      "definitions": "IsLeast asserts both membership of λ in the positive spectrum and comparison λ ≤ μ for every member μ of that spectrum.",
+      "dependencies": "The clause uses the preceding positiveSpectrum definition, the real order and the IsLeast predicate from Mathlib.",
+      "hypotheses": "The same realization and geometric hypotheses apply to existence and the conclusion for eigenfunctions at the least element.",
+      "nonvacuity": "A bare conditional on first eigenvalues would allow the empty spectrum. The explicit first conjunct requires a positive scalar with an eigenfunction.",
+      "quantifiers": "For every realization with the geometric premise, the target asserts that some λ is least. It then quantifies every λ with that same least-element property.",
+      "scope_and_credit": "Existence makes explicit the eigenvalue presupposed in Question 9.2. The pinned TrureTuring existence declaration uses its own finite L² realization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities allow tied extrema and cover edge interiors and vertices. The hypothesis and conclusion permit eigenspaces with multiple independent modes.",
+      "clause": "all-opposite-extrema",
+      "conclusion": "Every such pair has distance equal to the metric diameter. The target is the affirmative proposition corresponding to the question.",
+      "definitions": "The upper inequality defines p as a global maximum and the lower inequality defines q as a global minimum. The conclusion uses the diameter of all of X.",
+      "dependencies": "The result combines the intrinsic distance, the real eigenfunction predicate, the positive spectrum and universal comparison of function values.",
+      "hypotheses": "The function must satisfy the same real Kirchhoff eigenfunction predicate at the least positive eigenvalue and both points must satisfy their global extremum inequalities.",
+      "nonvacuity": "Continuous eigenfunctions attain extrema on the nonempty compact realization. The existence conjunct gives a least eigenvalue with a nonzero mode.",
+      "quantifiers": "Every least positive λ, every corresponding nonzero real u and every pair of points p and q are quantified. Each extremum inequality ranges over every r.",
+      "scope_and_credit": "Question 9.2 asks the metric-tree conclusion. The paper cites the star case of Kennedy and Rohleder, and TrureTuring records the finite real L² theorem separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c93ae514ba1da0101783b74335b2fbeaa48d69150eed905ba911881c04b8f806",
+  "repository": "lean4human/L4H-20261210-012522-95F7-PinedaMontoyaMetricTreeKirchhoffExtrema",
+  "reviewer_operation": "site-review-mg10SZwK4iLb7v8dsCCtYIaCKhd1_OoUi0O0uZ2_kVw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The reviewed clauses cover finite interval gluing and intrinsic distance, the one diametral path containing all branching vertices, the real edge equation and Kirchhoff vertex sums, and the least positive eigenvalue with existence. They then cover every opposite global extremum pair of every corresponding eigenfunction, including ties and points in edge interiors. Section 1.1 supplies the interval-edge context, and Section 9 gives the question and its Kirchhoff setting. The finite edge-count restriction is explicit in the frozen assumptions.",
+  "source_digest": "36031a5920814d7470f7cacf20d997559036b1abdbf96da2e9a8d09226fa2f66",
+  "target_id": "proposition"
+}
