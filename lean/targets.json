@@ -34,11 +34,11 @@
         "locator": "arXiv:2612.02764v1, §9, p. 17, Question 9.2, “Metric trees.” See §1.1, p. 2, for the interval-edge setting.",
         "path": "README.md",
         "prior_credit": "Pineda Montoya, Gallego González, Porras Barrera and Rúa Muñoz posed Question 9.2. Kennedy and Rohleder proved the star case in Proposition 4.12. The pinned TrureTuring result gives least-positive-eigenvalue existence and all opposite extrema for the finite real L² Kirchhoff model. The dossier records a missing source-binding certificate.",
-        "revision": "87bebb591cfadb30b7b61039cce062eb11d0fb71",
-        "sha256": "36031a5920814d7470f7cacf20d997559036b1abdbf96da2e9a8d09226fa2f66"
+        "revision": "5a4351c7816a3e1da54bbc7eedbe55d686d43436",
+        "sha256": "a0ff8c15c348b04f77b13b03a8ab138dcb0a8d06c33ae8bc59b64e8f401d5753"
       },
       "state": "preparing",
-      "target_digest": "bf6dba9901a028a68f92a72f6965cb39994af7f1d2af622c44a36a21bc9aebd9"
+      "target_digest": "b1b103ca8ce44af88e301199461a1a1cd0fc5211a9a0fa61c9e8192d2dd0fad3"
     }
   }
 }
