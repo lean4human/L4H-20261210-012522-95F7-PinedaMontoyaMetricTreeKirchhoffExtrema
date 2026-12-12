@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In the finite compact metric-graph setting of the question, $\\Gamma$ is obtained by gluing the closed edge intervals of a finite tree with at least one edge and with positive real edge lengths. Distances are shortest path lengths on the entire realization.",
+      "id": "finite-realization",
+      "lean_fragment": "structure PinedaMetricQ92.Realization {n : ℕ} (G : SimpleGraph (Fin n))\n    (X : Type) [MetricSpace X] where\n  length : Edge G → ℝ\n  length_pos : ∀ e, 0 < length e\n  vertex : Fin n → X\n  vertex_injective : Function.Injective vertex\n  chart : (e : Edge G) → Icc 0 (length e) → X\n  chart_isometry : ∀ e, Isometry (chart e)\n  chart_start : ∀ e, chart e ⟨0, le_rfl, (length_pos e).le⟩ = vertex e.val.1\n  chart_finish : ∀ e, chart e ⟨length e, (length_pos e).le, le_rfl⟩ = vertex e.val.2\n  interior_avoids_vertices : ∀ e (t : Icc 0 (length e)),\n    0 < t.val → t.val < length e → ∀ v, chart e t ≠ vertex v\n  interiors_disjoint : ∀ e e' (s : Icc 0 (length e)) (t : Icc 0 (length e')),\n    e ≠ e' → 0 < s.val → s.val < length e →\n    0 < t.val → t.val < length e' → chart e s ≠ chart e' t\n  cover : ∀ x, (∃ v, vertex v = x) ∨ ∃ e t, chart e t = x\n  shortest_chain : ∀ p q, EdgeChain length chart p q (dist p q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Gamma$ be a compact metric tree with a positive-length diametral path containing every vertex of degree at least three. Thus an isometry $\\gamma:[0,D]\\to\\Gamma$ satisfies\n\n$$\nD=\\operatorname{diam}(\\Gamma)>0,\\qquad\n\\{v:\\deg_\\Gamma(v)\\ge 3\\}\\subseteq\\gamma([0,D]).\n$$",
+      "id": "diametral-spine",
+      "lean_fragment": "      (∃ (D : ℝ) (γ : Icc 0 D → X),\n        0 < D ∧ Isometry γ ∧ (∀ p q : X, dist p q ≤ D) ∧\n          ∀ v : Fin n, 3 ≤ (G.neighborSet v).ncard → Γ.vertex v ∈ range γ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A real Kirchhoff eigenfunction is continuous on $\\Gamma$. Its restriction $u_e$ to each edge solves the edge equation, and the outward derivatives sum to zero at every vertex, including the zero derivative at a leaf.\n\n$$\n-u_e''(t)=\\lambda u_e(t),\\qquad\n\\sum_{e\\ni v}\\partial_{\\mathrm{out},e}u(v)=0.\n$$",
+      "id": "continuous-edge-eigenfunction",
+      "lean_fragment": "  exact u ≠ 0 ∧ Continuous u ∧ ∃ slope : Edge G → ℝ → ℝ,\n    (∀ e (t : Icc 0 (Γ.length e)),\n      HasDerivWithinAt (Γ.edgeValues u e) (slope e t.val) (Icc 0 (Γ.length e)) t.val ∧\n      HasDerivWithinAt (slope e) (-(eigenvalue * u (Γ.chart e t))) (Icc 0 (Γ.length e)) t.val) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A real Kirchhoff eigenfunction is continuous on $\\Gamma$. Its restriction $u_e$ to each edge solves the edge equation, and the outward derivatives sum to zero at every vertex, including the zero derivative at a leaf.\n\n$$\n-u_e''(t)=\\lambda u_e(t),\\qquad\n\\sum_{e\\ni v}\\partial_{\\mathrm{out},e}u(v)=0.\n$$",
+      "id": "kirchhoff-vertex-condition",
+      "lean_fragment": "    ∀ v : Fin n,\n      (∑ e : Edge G, ((if e.val.1 = v then slope e 0 else 0) -\n        (if e.val.2 = v then slope e (Γ.length e) else 0))) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Sigma_K^+(\\Gamma)$ be the set of positive Kirchhoff eigenvalues with a nonzero real eigenfunction. The existence clause in the Lean target spells out that this set has a least element",
+      "id": "positive-spectrum",
+      "lean_fragment": "  {eigenvalue | 0 < eigenvalue ∧ ∃ u : X → ℝ, Γ.IsEigenfunction eigenvalue u}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Sigma_K^+(\\Gamma)$ be the set of positive Kirchhoff eigenvalues with a nonzero real eigenfunction. The existence clause in the Lean target spells out that this set has a least element\n\n$$\n\\lambda_1=\\min \\Sigma_K^+(\\Gamma).\n$$",
+      "id": "least-positive-eigenvalue",
+      "lean_fragment": "      (∃ eigenvalue, IsLeast Γ.positiveSpectrum eigenvalue) ∧\n        ∀ eigenvalue, IsLeast Γ.positiveSpectrum eigenvalue →\n          ∀ u : X → ℝ, Γ.IsEigenfunction eigenvalue u →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every nonzero real Kirchhoff eigenfunction $u$ for $\\lambda_1$ satisfy the following for every $p,q\\in\\Gamma$?\n\n$$\n\\bigl(\\forall r\\in\\Gamma,\\ u(q)\\le u(r)\\le u(p)\\bigr)\n\\quad\\Longrightarrow\\quad d_\\Gamma(p,q)=\\operatorname{diam}(\\Gamma).\n$$",
+      "id": "all-opposite-extrema",
+      "lean_fragment": "        ∀ eigenvalue, IsLeast Γ.positiveSpectrum eigenvalue →\n          ∀ u : X → ℝ, Γ.IsEigenfunction eigenvalue u →\n            ∀ p q : X, (∀ r : X, u r ≤ u p) → (∀ r : X, u q ≤ u r) →\n              dist p q = Metric.diam (univ : Set X)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5a4351c7816a3e1da54bbc7eedbe55d686d43436",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes the finite interval realization and its real Kirchhoff equations. It asserts that the positive spectrum has a least element and requires every pair of opposite global extrema of every nonzero eigenfunction at that value to be a diameter apart.",
+      "credit": "Santiago Pineda Montoya, Edisson Gallego González, Jaiberth Porras Barrera and Johan Heriberto Rúa Muñoz posed Question 9.2. James B. Kennedy and Jonathan Rohleder proved the star case. Trureturing contributors established least positive eigenvalue existence and diametral extrema in their finite real square integrable Kirchhoff model.",
+      "motivation": "A first positive Kirchhoff eigenfunction describes a slow mode of heat diffusion on a metric tree. The authors ask whether placing every branch vertex on a single diameter forces every hottest point and coldest point to be a diameter apart.",
+      "statement": "Let $\\Gamma$ be a compact metric tree with a positive-length diametral path containing every vertex of degree at least three. Thus an isometry $\\gamma:[0,D]\\to\\Gamma$ satisfies\n\n$$\nD=\\operatorname{diam}(\\Gamma)>0,\\qquad\n\\{v:\\deg_\\Gamma(v)\\ge 3\\}\\subseteq\\gamma([0,D]).\n$$\n\nLet $\\Sigma_K^+(\\Gamma)$ be the set of positive Kirchhoff eigenvalues with a nonzero real eigenfunction. The existence clause in the Lean target spells out that this set has a least element\n\n$$\n\\lambda_1=\\min \\Sigma_K^+(\\Gamma).\n$$\n\nDoes every nonzero real Kirchhoff eigenfunction $u$ for $\\lambda_1$ satisfy the following for every $p,q\\in\\Gamma$?\n\n$$\n\\bigl(\\forall r\\in\\Gamma,\\ u(q)\\le u(r)\\le u(p)\\bigr)\n\\quad\\Longrightarrow\\quad d_\\Gamma(p,q)=\\operatorname{diam}(\\Gamma).\n$$",
+      "title": "Diametral Kirchhoff eigenfunction extrema on compact metric trees (Pineda Montoya et al., Question 9.2)"
+    },
+    "zh": {
+      "contribution": "Lean 逐点刻画有限树的闭区间粘合实现和实值 Kirchhoff 方程。目标要求最小正特征值存在，并要求该特征值的每个非零特征函数的任意一对全局最大点与最小点相距直径。",
+      "credit": "Santiago Pineda Montoya、Edisson Gallego González、Jaiberth Porras Barrera 和 Johan Heriberto Rúa Muñoz 提出问题 9.2。James B. Kennedy 与 Jonathan Rohleder 证明星形图情形。Trureturing 贡献者在有限度量树的实值平方可积 Kirchhoff 算子模型中证明了最小正特征值存在和相反全局极值实现直径。",
+      "motivation": "第一正 Kirchhoff 特征函数描述度量树上热扩散的一种慢模态。原题考察当一条直径路径包含全部分支顶点时，任意全局最高温点和最低温点之间的距离是否都等于直径。",
+      "statement": "设 $\\Gamma$ 是一棵紧度量树，且有一条长度为正的直径路径包含所有度数至少为三的顶点。即存在等距映射 $\\gamma:[0,D]\\to\\Gamma$ 满足下式。\n\n$$\nD=\\operatorname{diam}(\\Gamma)>0,\\qquad\n\\{v:\\deg_\\Gamma(v)\\ge 3\\}\\subseteq\\gamma([0,D]).\n$$\n\n记 $\\Sigma_K^+(\\Gamma)$ 为具有非零实特征函数的正 Kirchhoff 特征值集合。Lean 目标明确断言该集合存在最小元。\n\n$$\n\\lambda_1=\\min \\Sigma_K^+(\\Gamma).\n$$\n\n对于 $\\lambda_1$ 所对应的每个非零实 Kirchhoff 特征函数 $u$，是否对任意 $p,q\\in\\Gamma$ 都有下列结论？\n\n$$\n\\bigl(\\forall r\\in\\Gamma,\\ u(q)\\le u(r)\\le u(p)\\bigr)\n\\quad\\Longrightarrow\\quad d_\\Gamma(p,q)=\\operatorname{diam}(\\Gamma).\n$$",
+      "title": "紧度量树的 Kirchhoff 特征函数极值是否实现直径（Pineda Montoya 等，问题 9.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-012522-95F7-PinedaMontoyaMetricTreeKirchhoffExtrema",
+  "review_scope": {
+    "boundary_cases": "A one edge interval is included. Positive diameter excludes a single point. The edge equations include one sided traces. Point quantifiers include vertices, edge interiors and ties.",
+    "correspondence": {
+      "conclusion": "The first positive eigenvalue exists. For every corresponding nonzero real eigenfunction, any global maximum and any global minimum point are a diameter apart.",
+      "correspondence": "Edge chains give the intrinsic metric. The endpoint distance reaches the bound on all distances and identifies the diameter. The two universal inequalities express global extrema over the whole realization.",
+      "definitions": "Each edge of the finite metric graph is a closed interval of positive real length. The real continuous eigenfunction satisfies the negative second derivative equation on every edge and has zero total outward derivative at each vertex.",
+      "hypotheses": "One isometric interval of positive length bounds all point pair distances by its length and contains every vertex of degree at least three.",
+      "reviewer": "site-review-qYsjOS6fNqrZ5wo8zJg6UkxHnrvo4QR-btRqgDcvnGE",
+      "scope": "The review follows the nontrivial finite interval edge setting documented in both published assumption fields. The printed question uses compact metric tree terminology without an explicit edge count bound.",
+      "source_statement": "Question 9.2 on printed page 17 asks whether the global extrema of every eigenfunction of the first nonzero Kirchhoff eigenvalue are a diameter apart on a compact metric tree with one diametral path through all branch vertices."
+    },
+    "dependencies": "Mathlib supplies the metric, real order, set and derivative notions. The frozen target defines the interval realization and pointwise eigenfunction. The credited upstream statements use the finite real square integrable model.",
+    "domains": "Finite simple trees, positive real edge lengths, the entire compact realization, positive real eigenvalues, and nonzero real continuous eigenfunctions.",
+    "nonvacuity": "A positive length one edge interval satisfies the geometry. Least element membership supplies a nonzero eigenfunction. Compactness and continuity give attained extrema.",
+    "preparer": "site-publication-5a4351c7816a3e1da54bbc7eedbe55d686d43436",
+    "reviewer": "site-review-qYsjOS6fNqrZ5wo8zJg6UkxHnrvo4QR-btRqgDcvnGE",
+    "source_sha256": "a0ff8c15c348b04f77b13b03a8ab138dcb0a8d06c33ae8bc59b64e8f401d5753",
+    "target_digest": "b1b103ca8ce44af88e301199461a1a1cd0fc5211a9a0fa61c9e8192d2dd0fad3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Santiago Pineda Montoya",
+      "Edisson Gallego González",
+      "Jaiberth Porras Barrera",
+      "Johan Heriberto Rúa Muñoz"
+    ],
+    "locator": "arXiv:2612.02764v1, §9, p. 17, Question 9.2, “Metric trees.” See §1.1, p. 2, for the interval-edge setting.",
+    "path": "README.md",
+    "prior_credit": "Pineda Montoya, Gallego González, Porras Barrera and Rúa Muñoz posed Question 9.2. Kennedy and Rohleder proved the star case in Proposition 4.12. The pinned TrureTuring result gives least-positive-eigenvalue existence and all opposite extrema for the finite real L² Kirchhoff model. The dossier records a missing source-binding certificate.",
+    "revision": "5a4351c7816a3e1da54bbc7eedbe55d686d43436",
+    "sha256": "a0ff8c15c348b04f77b13b03a8ab138dcb0a8d06c33ae8bc59b64e8f401d5753"
+  },
+  "source_digest": "a0ff8c15c348b04f77b13b03a8ab138dcb0a8d06c33ae8bc59b64e8f401d5753",
+  "sources": {
+    "README.md": {
+      "sha256": "a0ff8c15c348b04f77b13b03a8ab138dcb0a8d06c33ae8bc59b64e8f401d5753"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set\nopen scoped BigOperators\n\n/-- Use the vertex labels to orient each undirected edge once. -/\nabbrev PinedaMetricQ92.Edge {n : ℕ} (G : SimpleGraph (Fin n)) :=\n  {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2}\n\n/-- A chain of edge segments, with length measured by their interval coordinates. -/\ninductive PinedaMetricQ92.EdgeChain {E X : Type} (length : E → ℝ)\n    (chart : (e : E) → Icc 0 (length e) → X) : X → X → ℝ → Prop\n  | nil (p : X) : PinedaMetricQ92.EdgeChain length chart p p 0\n  | cons (e : E) (s t : Icc 0 (length e)) {q : X} {tailLength : ℝ} :\n      PinedaMetricQ92.EdgeChain length chart (chart e t) q tailLength →\n      PinedaMetricQ92.EdgeChain length chart (chart e s) q (|s.val - t.val| + tailLength)\n\nopen PinedaMetricQ92\n\n/-- The finite interval realization with its intrinsic shortest path metric. -/\nstructure PinedaMetricQ92.Realization {n : ℕ} (G : SimpleGraph (Fin n))\n    (X : Type) [MetricSpace X] where\n  length : Edge G → ℝ\n  length_pos : ∀ e, 0 < length e\n  vertex : Fin n → X\n  vertex_injective : Function.Injective vertex\n  chart : (e : Edge G) → Icc 0 (length e) → X\n  chart_isometry : ∀ e, Isometry (chart e)\n  chart_start : ∀ e, chart e ⟨0, le_rfl, (length_pos e).le⟩ = vertex e.val.1\n  chart_finish : ∀ e, chart e ⟨length e, (length_pos e).le, le_rfl⟩ = vertex e.val.2\n  interior_avoids_vertices : ∀ e (t : Icc 0 (length e)),\n    0 < t.val → t.val < length e → ∀ v, chart e t ≠ vertex v\n  interiors_disjoint : ∀ e e' (s : Icc 0 (length e)) (t : Icc 0 (length e')),\n    e ≠ e' → 0 < s.val → s.val < length e →\n    0 < t.val → t.val < length e' → chart e s ≠ chart e' t\n  cover : ∀ x, (∃ v, vertex v = x) ∨ ∃ e t, chart e t = x\n  shortest_chain : ∀ p q, EdgeChain length chart p q (dist p q)\n\n/-- An extension used to write derivatives within the closed edge interval. -/\nnoncomputable def PinedaMetricQ92.Realization.edgeValues {n : ℕ} {G : SimpleGraph (Fin n)}\n    {X : Type} [MetricSpace X] (Γ : Realization G X) (u : X → ℝ)\n    (e : Edge G) (t : ℝ) : ℝ := by\n  classical\n  exact if ht : t ∈ Icc 0 (Γ.length e) then u (Γ.chart e ⟨t, ht⟩) else 0\n\n/-- A nonzero real eigenfunction with the edge equation and Kirchhoff vertex conditions. -/\ndef PinedaMetricQ92.Realization.IsEigenfunction {n : ℕ} {G : SimpleGraph (Fin n)}\n    {X : Type} [MetricSpace X] (Γ : Realization G X) (eigenvalue : ℝ) (u : X → ℝ) : Prop := by\n  classical\n  letI : Fintype (Edge G) := Fintype.ofFinite (Edge G)\n  exact u ≠ 0 ∧ Continuous u ∧ ∃ slope : Edge G → ℝ → ℝ,\n    (∀ e (t : Icc 0 (Γ.length e)),\n      HasDerivWithinAt (Γ.edgeValues u e) (slope e t.val) (Icc 0 (Γ.length e)) t.val ∧\n      HasDerivWithinAt (slope e) (-(eigenvalue * u (Γ.chart e t))) (Icc 0 (Γ.length e)) t.val) ∧\n    ∀ v : Fin n,\n      (∑ e : Edge G, ((if e.val.1 = v then slope e 0 else 0) -\n        (if e.val.2 = v then slope e (Γ.length e) else 0))) = 0\n\n/-- The positive Kirchhoff eigenvalues on the finite metric tree. -/\ndef PinedaMetricQ92.Realization.positiveSpectrum {n : ℕ} {G : SimpleGraph (Fin n)}\n    {X : Type} [MetricSpace X] (Γ : Realization G X) : Set ℝ :=\n  {eigenvalue | 0 < eigenvalue ∧ ∃ u : X → ℝ, Γ.IsEigenfunction eigenvalue u}\n\n/-- Pineda Montoya et al., arXiv:2612.02764v1, Question 9.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.IsTree →\n    ∀ (X : Type) [MetricSpace X] (Γ : Realization G X),\n      (∃ (D : ℝ) (γ : Icc 0 D → X),\n        0 < D ∧ Isometry γ ∧ (∀ p q : X, dist p q ≤ D) ∧\n          ∀ v : Fin n, 3 ≤ (G.neighborSet v).ncard → Γ.vertex v ∈ range γ) →\n      (∃ eigenvalue, IsLeast Γ.positiveSpectrum eigenvalue) ∧\n        ∀ eigenvalue, IsLeast Γ.positiveSpectrum eigenvalue →\n          ∀ u : X → ℝ, Γ.IsEigenfunction eigenvalue u →\n            ∀ p q : X, (∀ r : X, u r ≤ u p) → (∀ r : X, u q ≤ u r) →\n              dist p q = Metric.diam (univ : Set X)\n",
+    "state": "preparing",
+    "target_digest": "b1b103ca8ce44af88e301199461a1a1cd0fc5211a9a0fa61c9e8192d2dd0fad3"
+  },
+  "target_id": "proposition"
+}
