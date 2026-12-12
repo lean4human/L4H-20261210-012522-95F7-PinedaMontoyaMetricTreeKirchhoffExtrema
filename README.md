@@ -39,6 +39,38 @@ $$
 
 Derivatives at interval endpoints are one-sided. Global extrema range over all points of $\Gamma$, including edge interiors. The assertion includes every pair of tied opposite extrema.
 
+## Source attribution
+
+Authors: Santiago Pineda Montoya, Edisson Gallego González, Jaiberth Porras Barrera, Johan Heriberto Rúa Muñoz
+
+Location: arXiv:2612.02764v1, §9, p. 17, Question 9.2, “Metric trees.” See §1.1, p. 2, for the interval-edge setting.
+
+Pineda Montoya, Gallego González, Porras Barrera and Rúa Muñoz posed Question 9.2. Kennedy and Rohleder proved the star case in Proposition 4.12. The pinned TrureTuring result gives least-positive-eigenvalue existence and all opposite extrema for the finite real L² Kirchhoff model. The dossier records a missing source-binding certificate.
+
+Previous manuscript commit: `87bebb591cfadb30b7b61039cce062eb11d0fb71`
+
+## 中文题面
+
+设 $\Gamma$ 是一棵紧度量树，且有一条长度为正的直径路径包含所有度数至少为三的顶点。即存在等距映射 $\gamma:[0,D]\to\Gamma$ 满足下式。
+
+$$
+D=\operatorname{diam}(\Gamma)>0,\qquad
+\{v:\deg_\Gamma(v)\ge 3\}\subseteq\gamma([0,D]).
+$$
+
+记 $\Sigma_K^+(\Gamma)$ 为具有非零实特征函数的正 Kirchhoff 特征值集合。Lean 目标明确断言该集合存在最小元。
+
+$$
+\lambda_1=\min \Sigma_K^+(\Gamma).
+$$
+
+对于 $\lambda_1$ 所对应的每个非零实 Kirchhoff 特征函数 $u$，是否对任意 $p,q\in\Gamma$ 都有下列结论？
+
+$$
+\bigl(\forall r\in\Gamma,\ u(q)\le u(r)\le u(p)\bigr)
+\quad\Longrightarrow\quad d_\Gamma(p,q)=\operatorname{diam}(\Gamma).
+$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace

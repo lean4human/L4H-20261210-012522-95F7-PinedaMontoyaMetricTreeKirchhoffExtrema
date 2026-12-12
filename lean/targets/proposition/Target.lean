@@ -45,13 +45,13 @@ noncomputable def PinedaMetricQ92.Realization.edgeValues {n : ℕ} {G : SimpleGr
 
 /-- A nonzero real eigenfunction with the edge equation and Kirchhoff vertex conditions. -/
 def PinedaMetricQ92.Realization.IsEigenfunction {n : ℕ} {G : SimpleGraph (Fin n)}
-    {X : Type} [MetricSpace X] (Γ : Realization G X) (λ : ℝ) (u : X → ℝ) : Prop := by
+    {X : Type} [MetricSpace X] (Γ : Realization G X) (eigenvalue : ℝ) (u : X → ℝ) : Prop := by
   classical
   letI : Fintype (Edge G) := Fintype.ofFinite (Edge G)
   exact u ≠ 0 ∧ Continuous u ∧ ∃ slope : Edge G → ℝ → ℝ,
     (∀ e (t : Icc 0 (Γ.length e)),
       HasDerivWithinAt (Γ.edgeValues u e) (slope e t.val) (Icc 0 (Γ.length e)) t.val ∧
-      HasDerivWithinAt (slope e) (-(λ * u (Γ.chart e t))) (Icc 0 (Γ.length e)) t.val) ∧
+      HasDerivWithinAt (slope e) (-(eigenvalue * u (Γ.chart e t))) (Icc 0 (Γ.length e)) t.val) ∧
     ∀ v : Fin n,
       (∑ e : Edge G, ((if e.val.1 = v then slope e 0 else 0) -
         (if e.val.2 = v then slope e (Γ.length e) else 0))) = 0
@@ -59,7 +59,7 @@ def PinedaMetricQ92.Realization.IsEigenfunction {n : ℕ} {G : SimpleGraph (Fin 
 /-- The positive Kirchhoff eigenvalues on the finite metric tree. -/
 def PinedaMetricQ92.Realization.positiveSpectrum {n : ℕ} {G : SimpleGraph (Fin n)}
     {X : Type} [MetricSpace X] (Γ : Realization G X) : Set ℝ :=
-  {λ | 0 < λ ∧ ∃ u : X → ℝ, Γ.IsEigenfunction λ u}
+  {eigenvalue | 0 < eigenvalue ∧ ∃ u : X → ℝ, Γ.IsEigenfunction eigenvalue u}
 
 /-- Pineda Montoya et al., arXiv:2612.02764v1, Question 9.2. -/
 def wishpool_target_prop : Prop :=
@@ -68,8 +68,8 @@ def wishpool_target_prop : Prop :=
       (∃ (D : ℝ) (γ : Icc 0 D → X),
         0 < D ∧ Isometry γ ∧ (∀ p q : X, dist p q ≤ D) ∧
           ∀ v : Fin n, 3 ≤ (G.neighborSet v).ncard → Γ.vertex v ∈ range γ) →
-      (∃ λ, IsLeast Γ.positiveSpectrum λ) ∧
-        ∀ λ, IsLeast Γ.positiveSpectrum λ →
-          ∀ u : X → ℝ, Γ.IsEigenfunction λ u →
+      (∃ eigenvalue, IsLeast Γ.positiveSpectrum eigenvalue) ∧
+        ∀ eigenvalue, IsLeast Γ.positiveSpectrum eigenvalue →
+          ∀ u : X → ℝ, Γ.IsEigenfunction eigenvalue u →
             ∀ p q : X, (∀ r : X, u r ≤ u p) → (∀ r : X, u q ≤ u r) →
               dist p q = Metric.diam (univ : Set X)
