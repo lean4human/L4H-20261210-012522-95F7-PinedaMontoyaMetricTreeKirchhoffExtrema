@@ -24,6 +24,30 @@
           "value": "该问题把一条容纳全部分支顶点的直径与最小正 Kirchhoff 特征模联系起来，考察能否在整棵度量树上控制两端极值的位置，包括并列极值和特征空间维数大于一的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "A one edge interval is included. Positive diameter excludes a single point. The edge equations include one sided traces. Point quantifiers include vertices, edge interiors and ties.",
+        "correspondence": {
+          "conclusion": "The first positive eigenvalue exists. For every corresponding nonzero real eigenfunction, any global maximum and any global minimum point are a diameter apart.",
+          "correspondence": "Edge chains give the intrinsic metric. The endpoint distance reaches the bound on all distances and identifies the diameter. The two universal inequalities express global extrema over the whole realization.",
+          "definitions": "Each edge of the finite metric graph is a closed interval of positive real length. The real continuous eigenfunction satisfies the negative second derivative equation on every edge and has zero total outward derivative at each vertex.",
+          "hypotheses": "One isometric interval of positive length bounds all point pair distances by its length and contains every vertex of degree at least three.",
+          "reviewer": "site-review-qYsjOS6fNqrZ5wo8zJg6UkxHnrvo4QR-btRqgDcvnGE",
+          "scope": "The review follows the nontrivial finite interval edge setting documented in both published assumption fields. The printed question uses compact metric tree terminology without an explicit edge count bound.",
+          "source_statement": "Question 9.2 on printed page 17 asks whether the global extrema of every eigenfunction of the first nonzero Kirchhoff eigenvalue are a diameter apart on a compact metric tree with one diametral path through all branch vertices."
+        },
+        "dependencies": "Mathlib supplies the metric, real order, set and derivative notions. The frozen target defines the interval realization and pointwise eigenfunction. The credited upstream statements use the finite real square integrable model.",
+        "domains": "Finite simple trees, positive real edge lengths, the entire compact realization, positive real eigenvalues, and nonzero real continuous eigenfunctions.",
+        "evidence": {
+          "audit_sha256": "259bdba9f367706ad8816fae154fa290c7b98fbc847aea95e5188babde20997a",
+          "owner_pull_request": 2,
+          "proposal_sha256": "e2857c6781f26c8449b747c0096831ab6ce306c8f3cce359ffd2bb44fe63e5e6"
+        },
+        "nonvacuity": "A positive length one edge interval satisfies the geometry. Least element membership supplies a nonzero eigenfunction. Compactness and continuity give attained extrema.",
+        "preparer": "site-publication-5a4351c7816a3e1da54bbc7eedbe55d686d43436",
+        "reviewer": "site-review-qYsjOS6fNqrZ5wo8zJg6UkxHnrvo4QR-btRqgDcvnGE",
+        "source_sha256": "a0ff8c15c348b04f77b13b03a8ab138dcb0a8d06c33ae8bc59b64e8f401d5753",
+        "target_digest": "b1b103ca8ce44af88e301199461a1a1cd0fc5211a9a0fa61c9e8192d2dd0fad3"
+      },
       "source": {
         "authors": [
           "Santiago Pineda Montoya",
@@ -37,7 +61,7 @@
         "revision": "5a4351c7816a3e1da54bbc7eedbe55d686d43436",
         "sha256": "a0ff8c15c348b04f77b13b03a8ab138dcb0a8d06c33ae8bc59b64e8f401d5753"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b1b103ca8ce44af88e301199461a1a1cd0fc5211a9a0fa61c9e8192d2dd0fad3"
     }
   }
